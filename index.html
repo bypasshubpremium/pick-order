@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Pick order</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <div class="entry">
+      <h1>Pick order</h1>
+      <p class="lead">Draw winners or a random order from a list of names, with a code that lets anyone check it.</p>
+
+      <label for="names">Names, one per line</label>
+      <textarea id="names" rows="12" spellcheck="false" autocomplete="off"></textarea>
+      <p id="count" class="hint"></p>
+
+      <div class="row">
+        <div>
+          <label for="winners">How many to pick</label>
+          <input id="winners" type="text" inputmode="numeric" autocomplete="off" aria-describedby="winners-hint">
+          <p class="hint" id="winners-hint">Empty: everyone, in order.</p>
+        </div>
+        <div>
+          <label for="code">Code</label>
+          <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-hint">
+          <p class="hint" id="code-hint">Empty: a new random one. To check a draw, type its code.</p>
+        </div>
+      </div>
+
+      <button type="button" id="draw">Draw</button>
+      <p id="message" class="message" role="status"></p>
+    </div>
+
+    <div class="side">
+      <section id="result" aria-labelledby="result-title" hidden>
+        <h2 id="result-title">Result</h2>
+        <dl class="stub">
+          <dt>Code</dt>
+          <dd id="used-code" class="code"></dd>
+          <dt>Entries</dt>
+          <dd id="used-total"></dd>
+          <dt>List fingerprint</dt>
+          <dd id="used-mark"></dd>
+        </dl>
+        <ol id="order"></ol>
+        <p id="more" class="hint"></p>
+        <button type="button" id="copy">Copy record</button>
+        <p id="copied" class="hint" role="status"></p>
+        <details>
+          <summary>Full record</summary>
+          <pre id="record"></pre>
+        </details>
+      </section>
+
+      <section class="proof">
+        <h2>What the code proves</h2>
+        <p>Anyone who enters the same list and the same code gets the same result. So the published result really comes from that list and that code, and no place was moved by hand.</p>
+        <p>It does not show that the organiser kept the first draw. They could have drawn again and again until they liked the result, and published only that code.</p>
+        <p>To rule that out, agree beforehand on a public number that nobody can know yet, such as the next result of a named lottery. Publish the list before that number exists, then type the number in the Code box.</p>
+      </section>
+    </div>
+  </main>
+  <noscript><p>This page needs JavaScript to draw.</p></noscript>
+</body>
+</html>
